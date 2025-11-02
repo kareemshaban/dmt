@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Yajra\DataTables\Facades\DataTables;
 use App\Models\ContactInfo;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -19,8 +19,24 @@ class ContactInfoController extends Controller
      */
     public function index()
     {
-        $contacts = ContactInfo::all();
-        return view('admin.contacts.index' , compact('contacts'));
+        //$contacts = ContactInfo::all();
+        return view('admin.contacts.index');
+    }
+
+    public function getContactsData()
+    {
+        $query = ContactInfo::query();
+
+        return DataTables::of($query)
+            ->addIndexColumn()
+            ->addColumn('actions', function($contact){
+                return '<div style="display: flex; gap: 10px; justify-content: center;">
+                        <i class="bx bxs-edit-alt text-success editBtn" data-toggle="tooltip" title="'.__('main.edit_action').'" id="'.$contact->id.'" style="font-size:25px; cursor:pointer;"></i>
+                        <i class="bx bxs-trash text-danger deleteBtn" data-toggle="tooltip" title="'.__('main.delete_action').'" id="'.$contact->id.'" style="font-size:25px; cursor:pointer;"></i>
+                    </div>';
+            })
+            ->rawColumns(['actions']) // مهم عشان HTML في عمود actions يظهر
+            ->make(true);
     }
 
     /**

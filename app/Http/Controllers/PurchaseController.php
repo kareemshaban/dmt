@@ -155,6 +155,8 @@ class PurchaseController extends Controller
             -> join('items' , 'purchase_details.material_id' , '=' , 'items.id')
             -> select('purchase_details.*' , 'items.name as material_name' , 'items.code as material_code')
             -> where('purchase_details.bill_id' , $id) -> get() ;
+
+
         return view('admin.purchase.print', compact('invoice' , 'details'));
     }
 
@@ -255,7 +257,7 @@ class PurchaseController extends Controller
         $docs = Purchase::all();
         $dId = 0;
         if (count($docs) > 0) {
-            $dId = count($docs)  + 1;
+            $dId = $docs[count($docs) -1] -> id + 1 ;
         } else {
             $dId = 1;
         }

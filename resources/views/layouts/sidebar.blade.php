@@ -283,6 +283,11 @@
                             <div data-i18n="Basic Inputs">{{__('main.contacts_list')}}</div>
                         </a>
                     </li>
+                <li class="menu-item @if($subSlag == 162)  active @endif">
+                    <a href="{{route('messages')}}" class="menu-link">
+                        <div data-i18n="Basic Inputs">{{__('main.messages')}}</div>
+                    </a>
+                </li>
 
             </ul>
         </li>

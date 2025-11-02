@@ -48,7 +48,7 @@
                         <h5 class="card-header">{{__('main.contacts_list')}}</h5>
                         @include('flash-message')
                         <div class="table-responsive  text-nowrap">
-                            <table class="table table-striped table-hover">
+                            <table class="table table-striped table-hover view_table" id="contacts-table">
                                 <thead>
                                 <tr class="text-nowrap">
                                     <th class="text-center">#</th>
@@ -58,26 +58,11 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($contacts as $contact)
-                                    <tr>
-                                        <th scope="row" class="text-center">{{$loop -> index +1}}</th>
-                                        <td class="text-center" >{{$contact -> name}}</td>
-                                        <td class="text-center" style="direction: ltr">{{$contact -> phone}}</td>
-                                        <td class="text-center">
 
-                                                <div style="display: flex ; gap: 10px ; justify-content: center ">
-                                                    <i class='bx bxs-edit-alt text-success editBtn' data-toggle="tooltip" data-placement="top" title="{{__('main.edit_action')}}"
-                                                       id="{{$contact -> id}}" style="font-size: 25px ; cursor: pointer"></i>
-                                                    <i class='bx bxs-trash text-danger deleteBtn' data-toggle="tooltip" data-placement="top" title="{{__('main.delete_action')}}"
-                                                       id="{{$contact -> id}}" style="font-size: 25px ; cursor: pointer"></i>
-                                                </div>
-
-                                        </td>
-                                    </tr>
-                                @endforeach
 
                                 </tbody>
                             </table>
+
                         </div>
                     </div>
                     <!--/ Responsive Table -->
@@ -251,6 +236,29 @@
         document.location.href=url;
     }
 
+
+    $(document).ready(function() {
+        $('#contacts-table').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: '{{ route("contacts.data") }}',
+            columns: [
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false, className: 'text-center' },
+                { data: 'name', name: 'name', className: 'text-center' },
+                {
+                    data: 'phone',
+                    name: 'phone',
+                    className: 'text-center',
+                    render: function(data, type, row) {
+                        return '<div style="direction: ltr;">' + data + '</div>';
+                    }
+                },
+                { data: 'actions', name: 'actions', orderable: false, searchable: false, className: 'text-center' },
+            ],
+            responsive: true,
+            lengthMenu: [10, 25, 50, 100],
+        });
+    });
 </script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Imports\ItemsImport;
+use App\Imports\QuantityImport;
 use App\Models\Items;
 use App\Models\Material;
 use App\Models\MaterialQuantity;
@@ -11,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class StoreQuantityController extends Controller
 {
@@ -160,5 +163,22 @@ class StoreQuantityController extends Controller
     public function destroy(StoreQuantity $storeQuantity)
     {
         //
+    }
+
+    public function import(Request $request)
+    {
+        if (!$request->hasFile('file')) {
+            return back()->withErrors(['file' => 'No file uploaded']);
+        }
+
+        $file = $request->file('file');
+
+        if (!$file->isValid()) {
+            return back()->withErrors(['file' => 'Upload failed: '.$file->getErrorMessage()]);
+        }
+
+        Excel::import(new QuantityImport, $file);
+
+        return back()->with('success', 'Quantity imported successfully!');
     }
 }

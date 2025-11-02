@@ -41,4 +41,40 @@ class TwilioWhatsAppService
         }
     }
 
+    public function sendBulkMessages(array $numbers, string $message)
+    {
+        $success = [];
+        $failed = [];
+
+        foreach ($numbers as $to) {
+            try {
+                if (!str_starts_with($to, 'whatsapp:')) {
+                    $to = 'whatsapp:' . $to;
+                }
+
+                $this->client->messages->create(
+                    $to,
+                    [
+                        'from' => $this->from,
+                        'body' => $message,
+                    ]
+                );
+
+                $success[] = $to;
+            } catch (\Exception $e) {
+                // Log or store failed numbers
+                $failed[] = [
+                    'to' => $to,
+                    'error' => $e->getMessage(),
+                ];
+            }
+        }
+
+        return [
+            'success' => $success,
+            'failed' => $failed,
+        ];
+    }
+
+
 }

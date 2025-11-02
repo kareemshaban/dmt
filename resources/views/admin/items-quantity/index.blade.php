@@ -29,9 +29,14 @@
                         <h4 class="fw-bold py-3 mb-4">
                             <span class="text-muted fw-light">{{__('main.product_department')}} /</span> {{__('main.items_qnt')}}
                         </h4>
-                        <button type="button" class="btn btn-primary"  id="createButton" style="height: 45px">
-                            {{__('main.add_new')}}  <span class="tf-icons bx bx-plus"></span>&nbsp;
-                        </button>
+                        <div style="display: flex ; gap: 10px">
+                            <button type="button" class="btn btn-warning"  id="importButton" style="height: 45px">
+                                {{__('main.import_excel')}}  <span class="bx bx-spreadsheet"></span>&nbsp;
+                            </button>
+                            <button type="button" class="btn btn-primary"  id="createButton" style="height: 45px">
+                                {{__('main.add_new')}}  <span class="tf-icons bx bx-plus"></span>&nbsp;
+                            </button>
+                        </div>
                     </div>
 
 
@@ -102,6 +107,8 @@
 
 @include('admin.items-quantity.balance')
 @include('layouts.footer')
+
+@include('admin.items-quantity.excelImport')
 <script type="text/javascript">
     var id = 0 ;
     $(document).on('click', '#createButton', function (event) {
@@ -132,6 +139,8 @@
 
                         var translatedText = "{{ __('main.newData') }}";
                         $(".modelTitle").html(translatedText);
+
+                        clearAllChoices();
 
 
                     },
@@ -213,6 +222,30 @@
     });
 
 
+    $(document).on('click', '#importButton', function(event) {
+
+        event.preventDefault();
+        let href = $(this).attr('data-attr');
+        $.ajax({
+            url: href,
+            beforeSend: function() {
+                $('#loader').show();
+            },
+            // return the result
+            success: function(result) {
+                $('#importModal').modal("show");
+            },
+            complete: function() {
+                $('#loader').hide();
+            },
+            error: function(jqXHR, testStatus, error) {
+                console.log(error);
+                alert("Page " + href + " cannot open. Error:" + error);
+                $('#loader').hide();
+            },
+            timeout: 8000
+        })
+    });
 
 </script>
 </body>

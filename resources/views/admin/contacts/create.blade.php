@@ -39,7 +39,7 @@
                                     <label>{{ __('main.phone') }} <span style="color:red;"> * </span></label>
                                     <input type="text" name="phone" id="phone"
                                            class="form-control @error('phone') is-invalid @enderror"
-                                           placeholder="{{ __('main.phone') }}" autofocus />
+                                           placeholder="{{ __('main.phone') }}" autofocus  style="direction: ltr"/>
                                     @error('phone')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>

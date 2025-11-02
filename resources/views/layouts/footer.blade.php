@@ -74,6 +74,7 @@
                 searchEnabled: true
             });
         });
+
     }
     if($('.time').length){
         flatpickr(".time", {
@@ -85,6 +86,13 @@
         });
     }
 
+    function clearAllChoices() {
+        for (const id in choicesInstances) {
+            if (choicesInstances.hasOwnProperty(id)) {
+                choicesInstances[id].removeActiveItems(); // clears selected value(s)
+            }
+        }
+    }
 </script>
 @if(Config::get('app.locale')=='ar' )
     <script>

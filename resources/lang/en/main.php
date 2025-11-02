@@ -647,6 +647,11 @@ Regarding the Meals Table, make sure to click the Save button in the row you edi
     '2_years'    => '2 Years',
     '3_years'    => '3 Years',
     'shipping' => 'Shipping Fees',
+    'client_phone' => 'Client Phone',
+    'upload_excel_products_quantity_file' => 'Products Quantity File',
+    'messages' => 'Advertising Messages',
+    'send_btn' => 'Send',
+    'message' => 'Text Message'
 
 
 ];

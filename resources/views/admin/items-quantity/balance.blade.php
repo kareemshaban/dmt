@@ -25,7 +25,7 @@
                                            class="form-control search @error('store_id') is-invalid @enderror" autofocus required>
                                         <option value="0"> {{__('main.choose')}} </option>
                                         @foreach($stores as $store)
-                                            <option value="{{$store -> id}}" @if($store -> isDefault == 1) selected @endif> {{$store -> name}} </option>
+                                            <option value="{{$store -> id}}" > {{$store -> name}} </option>
                                         @endforeach
                                     </select>
                                     @error('store_id')

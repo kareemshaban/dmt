@@ -80,7 +80,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-lg-6 col-sm-12" style="margin-top: 10px">
+                                    <div class="col-md-4 col-lg-6 col-sm-12" style="margin-top: 10px">
                                         <div class="form-group">
                                             <label>{{ __('main.store') }} <span style="font-size: 14px ; color: red">*</span></label>
                                              <input id="store_id" name="store_id" value="{{$doc -> store_name}}" class="form-control" readonly/>
@@ -94,7 +94,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-lg-6 col-sm-12" style="margin-top: 10px">
+                                    <div class="col-md-4 col-lg-6 col-sm-12" style="margin-top: 10px">
                                         <div class="form-group">
                                             <label>{{ __('main.client') }} <span style="font-size: 14px ; color: red">*</span></label>
                                                 <input id="client_id" name="client_id" value="{{$doc -> client_name}}" class="form-control" readonly />
@@ -105,6 +105,14 @@
                                             </span>
                                             @enderror
 
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-lg-4 col-sm-12" style="margin-top: 10px">
+                                        <div class="form-group">
+                                            <label>{{ __('main.client_phone') }} </label>
+                                            <input name="client_phone" id="client_phone" class="form-control @error('client_phone') is-invalid @enderror"
+                                                   placeholder="+201XXXXXXXXX" style="direction: ltr" value="{{$client -> phone}}">
                                         </div>
                                     </div>
 

@@ -90,7 +90,7 @@ class SalesController extends Controller
      */
     public function store(Request $request)
     {
-       //return $request ;
+
         $request->validate([
                 'bill_number' => 'required|unique:sales,bill_number',
                 'client_id' => 'required',
@@ -121,6 +121,12 @@ class SalesController extends Controller
             'user_upd' => 0
         ]) -> id;
 
+         $client = Client::find($request -> client_id);
+         if($client){
+             $client -> update ([
+                 'phone' => $request -> client_phone
+             ]);
+         }
         //store invoice details
         $this -> storeDetails($request , $id) ;
 
@@ -188,7 +194,9 @@ class SalesController extends Controller
         $clients = Client::where('type' , '<>' , 1) -> get();
         $stores = Store::all();
         $items = Items::all();
-        return view('admin.Sales.view', compact('clients', 'stores' , 'doc' , 'details' , 'items'));
+
+        $client = Client::find($id);
+        return view('admin.Sales.view', compact('clients', 'stores' , 'doc' , 'details' , 'items' , 'client'));
     }
 
     public function print($id){
@@ -208,10 +216,10 @@ class SalesController extends Controller
         $clients = Client::where('type' , '<>' , 1) -> get();
         $stores = Store::all();
         $items = Items::all();
+        $client = Client::find($doc -> client_id);
 
 
-
-        return view('admin.Sales.print', compact('clients', 'stores' , 'doc' , 'details' , 'items' ));
+        return view('admin.Sales.print', compact('clients', 'stores' , 'doc' , 'details' , 'items' , 'client'));
     }
 
     /**
@@ -243,10 +251,12 @@ class SalesController extends Controller
         $clients = Client::where('type' , '<>' , 1) -> get();
         $stores = Store::all();
 
+        $client = Client::find($doc -> client_id);
+
         $items = Items::all();
 
        // return $details ;
-        return view('admin.Sales.edit', compact('clients', 'stores' , 'doc' , 'details' , 'items'));
+        return view('admin.Sales.edit', compact('clients', 'stores' , 'doc' , 'details' , 'items' , 'client'));
     }
 
     /**
@@ -278,7 +288,16 @@ class SalesController extends Controller
                     'discount_percent' => $request -> discount_percent ?? 0,
                     'user_upd' => Auth::user() -> id
                 ]);
+
+                $client = Client::find($request -> client_id);
+                if($client){
+                    $client -> update ([
+                        'phone' => $request -> client_phone
+                    ]);
+                }
+
                 $this -> storeDetails($request , $sale -> id) ;
+
                 return redirect() -> route('sales') -> with('success', __('main.updated'));
 
             } else {

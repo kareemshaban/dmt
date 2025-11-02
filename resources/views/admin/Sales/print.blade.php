@@ -182,7 +182,8 @@
 <!-- Bill To -->
 <div class="bill-to">
     <strong style="font-size: 16px"> DMT STORES</strong><br>
-    <strong style="font-size: 16px">Bill To:</strong> {{ $doc->client_name ?? '-' }}
+    <strong style="font-size: 16px">Bill To:</strong> {{ $doc->client_name ?? '-' }}<br>
+    <strong style="font-size: 16px">Phone Number:</strong> {{ $client->phone ?? '-' }}
 </div>
 
 <!-- Items Table -->

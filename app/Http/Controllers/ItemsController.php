@@ -77,9 +77,11 @@ class ItemsController extends Controller
                     'category_id.required' => __('main.category_required'),
                 ]
             );
-            if($request -> flag){
-                $flag = time() . '.' . $request->flag->getClientOriginalExtension();
-                $request->flag->move(('images/items'), $flag);
+            if ($request->hasFile('flag')) {
+                $flag = time() . '.' . $request->file('flag')->getClientOriginalExtension();
+                $request->file('flag')->move(public_path('images/items'), $flag);
+            } else {
+                $flag = "" ;
             }
             Items::create([
                 'code' => $request -> code,

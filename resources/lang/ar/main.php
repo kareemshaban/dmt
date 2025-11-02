@@ -676,7 +676,12 @@ return [
     '1_year'       => 'سنة',
     '2_years'    => 'سنتين',
     '3_years'    => '3 سنوات',
-    'shipping' => 'مصاريف الشحن'
+    'shipping' => 'مصاريف الشحن',
+    'client_phone' => 'هاتف العميل',
+    'upload_excel_products_quantity_file' => 'ملف كميات المنتجات',
+    'messages' => 'الرسائل الترويجية',
+    'send_btn' => 'إرسال',
+    'message' => 'نص الرسالة'
 
 
 

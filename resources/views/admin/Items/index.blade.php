@@ -57,7 +57,7 @@
                                     <th class="text-center">SKU</th>
                                     <th class="text-center">{{__('main.name')}}</th>
                                     <th class="text-center">{{__('main.category')}}</th>
-]                                    <th class="text-center">{{__('main.cost')}}</th>
+                                    <th class="text-center">{{__('main.cost')}}</th>
                                     <th class="text-center">{{__('main.price')}}</th>
                                     <th class="text-center">{{__('main.actions')}}</th>
                                 </tr>
@@ -149,6 +149,7 @@
                         $('#createModal').modal("show");
                         $(".modal-body #id").val(0);
                         $(".modal-body #code").val(res.code);
+                        $(".modal-body #sku").val("");
                         $(".modal-body #name").val("");
                         $(".modal-body #cost").val("0");
                         $(".modal-body #price").val("0");

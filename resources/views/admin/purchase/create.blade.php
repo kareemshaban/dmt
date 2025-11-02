@@ -114,8 +114,7 @@
                                             <th hidden>Item_id</th>
                                             <th class="text-center">{{ __('main.item') }}</th>
                                             <th class="text-center">{{ __('main.serial_number') }}</th>
-                                            <th class="text-center">{{ __('main.warranty') }}</th>
-                                            <th class="text-center">{{ __('main.quantity') }}</th>
+\                                            <th class="text-center">{{ __('main.quantity') }}</th>
                                             <th class="text-center">{{ __('main.price') }}</th>
                                             <th class="text-center">{{ __('main.total') }}</th>
                                             <th class="text-center">{{ __('main.actions') }}</th>
@@ -348,12 +347,12 @@
                 <td class="text-center" hidden="hidden"> <input type="hidden" class="form-control" name="material_id[]" value="' + items[i]['material_id'] + '" /> \
                 </td>\
                <td class="text-center"> ' + items[i].name + ' <small style="color:#888;">(' + items[i].code + ')</small></td>\
-               <td class="text-center" > <input type="text" class="form-control" name="serial_number[]" value="' + items[i]['serial_number'] + '" /> \
+               <td class="text-center" > <input type="text" class="form-control" name="serial_number[]" value="' + items[i]['serial_number'] + '" />  </td>\
                <td class="text-center">\
                 <div style="display: inline-flex; align-items: center; gap: 5px; justify-content: center;">\
-            <input type="number" step="any" class="form-control quantity" name="quantity[]" id="quantity_' + i + '" min="1" value="' + items[i]['quantity'] + '" style="width: 120px; text-align: center;" />\
-        </div>\
-        </td>\
+                    <input type="number" step="any" class="form-control quantity" name="quantity[]" id="quantity_' + i + '" min="1" value="' + items[i]['quantity'] + '" style="width: 120px; text-align: center;" />\
+                </div>\
+                </td>\
                 <td class="text-center"> <input type="number" step="any" class="form-control price" name="price[]" id="price_' + i + '" value="' + items[i]['price'] + '" style="width: 120px; margin: auto ;text-align: center;" /> </td>\
                 <td class="text-center"> <input type="number" step="text" class="form-control total" readonly name="total[]" id="total_' + i + '" value="' + items[i]['total'] + '" style="width: 150px; margin: auto ; text-align: center;"  /> </td>\
                 <td class="text-center"> <i class="bx bxs-trash text-danger deleteBtn" style="font-size: 25px; cursor: pointer" data-toggle="tooltip" data-placement="top" title="' + translatedText + '" data-id="' + i + '"></i> </td>\

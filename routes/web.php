@@ -108,6 +108,7 @@ Route::group(
         Route::get('/items-quantity', [App\Http\Controllers\StoreQuantityController::class, 'index'])->name('items-quantity');
         Route::get('/items-quantity-show/{id}', [App\Http\Controllers\StoreQuantityController::class, 'show'])->name('items-quantity-show');
         Route::post('/items-quantity-store', [App\Http\Controllers\StoreQuantityController::class, 'store'])->name('items-quantity-store');
+        Route::post('/quantity-import', [App\Http\Controllers\StoreQuantityController::class, 'import'])->name('quantity-import');
 
 
         Route::get('/purchases', [App\Http\Controllers\PurchaseController::class, 'index'])->name('purchases');
@@ -467,7 +468,11 @@ Route::group(
         Route::post('/contacts-store', [App\Http\Controllers\ContactInfoController::class, 'store'])->name('contacts-store');
         Route::get('/contacts-delete/{id}', [App\Http\Controllers\ContactInfoController::class, 'destroy'])->name('contacts-delete');
         Route::post('/contact-import', [App\Http\Controllers\ContactInfoController::class, 'import'])->name('contact-import');
+        Route::get('admin/contacts/data', [\App\Http\Controllers\ContactInfoController::class, 'getContactsData'])->name('contacts.data');
 
+
+        Route::get('/messages', [App\Http\Controllers\WhatsAppController::class, 'index'])->name('messages');
+        Route::post('/whatsapp/send-bulk', [\App\Http\Controllers\WhatsAppController::class, 'sendBulk']) -> name('sendBulk');
 
 
 
@@ -475,6 +480,7 @@ Route::group(
 
 
         Route::get('/whatsapp/send-test', [\App\Http\Controllers\WhatsAppController::class, 'sendTest']);
+
 
 
 

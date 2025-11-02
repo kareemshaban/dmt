@@ -81,7 +81,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-lg-6 col-sm-12" style="margin-top: 10px">
+                                    <div class="col-md-4 col-lg-4 col-sm-12" style="margin-top: 10px">
                                         <div class="form-group">
                                             <label>{{ __('main.store') }} <span style="font-size: 14px ; color: red">*</span></label>
                                             <select  name="store_id" id="store_id" @if(Config::get('app.locale')=='ar' )
@@ -104,7 +104,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 col-lg-6 col-sm-12" style="margin-top: 10px">
+                                    <div class="col-md-4 col-lg-4 col-sm-12" style="margin-top: 10px">
                                         <div class="form-group">
                                             <label>{{ __('main.client') }} <span style="font-size: 14px ; color: red">*</span></label>
                                             <select  name="client_id" id="client_id" @if(Config::get('app.locale')=='ar' )
@@ -124,6 +124,13 @@
                                             </span>
                                             @enderror
 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-lg-4 col-sm-12" style="margin-top: 10px">
+                                        <div class="form-group">
+                                            <label>{{ __('main.client_phone') }} </label>
+                                            <input name="client_phone" id="client_phone" class="form-control @error('client_phone') is-invalid @enderror"
+                                                   placeholder="+201XXXXXXXXX" style="direction: ltr" value="{{$client -> phone}}">
                                         </div>
                                     </div>
 
@@ -456,6 +463,28 @@
 
         });
 
+
+        $('#client_id').on('change', function() {
+            let clientId = $(this).val();
+            $.ajax({
+                type:'get',
+                url:'/suppliers-show' + '/' + clientId,
+                dataType: 'json',
+
+                success:function(client){
+                    console.log(client);
+                    $('#client_phone').val(client.phone);
+
+                },
+                error: function (err){
+                    $('#client_phone').val("");
+                }
+            });
+
+
+
+
+        });
 
 
     });
